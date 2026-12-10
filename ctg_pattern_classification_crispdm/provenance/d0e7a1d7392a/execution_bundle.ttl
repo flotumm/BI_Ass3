@@ -1,0 +1,310 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr16/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bundle_d0e7a1d7392a
+    a prov:Bundle, prov:Entity ;
+    rdfs:label "CTG Pattern Classification execution bundle, run d0e7a1d7392a"@en ;
+    prov:wasDerivedFrom res:bi2025_project ;
+    prov:generatedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    prov:wasAttributedTo res:student_a ;
+    beam:gitCommit "c2727c8cc8edacfbbacfecf10f861ab58bd4e6ee" .
+
+res:exec_d0e7a1d7392a_environment
+    a prov:SoftwareAgent, sc:SoftwareApplication ;
+    sc:name "Python" ;
+    sc:softwareVersion "3.12.9" ;
+    sc:operatingSystem "Windows-11-10.0.26200-SP0" ;
+    sc:softwareRequirements res:exec_d0e7a1d7392a_environment_Pygments, res:exec_d0e7a1d7392a_environment_SPARQLWrapper, res:exec_d0e7a1d7392a_environment_colorama, res:exec_d0e7a1d7392a_environment_comm, res:exec_d0e7a1d7392a_environment_debugpy, res:exec_d0e7a1d7392a_environment_ipykernel, res:exec_d0e7a1d7392a_environment_ipython, res:exec_d0e7a1d7392a_environment_isodate, res:exec_d0e7a1d7392a_environment_jupyter_client, res:exec_d0e7a1d7392a_environment_jupyter_core, res:exec_d0e7a1d7392a_environment_numpy, res:exec_d0e7a1d7392a_environment_packaging, res:exec_d0e7a1d7392a_environment_pandas, res:exec_d0e7a1d7392a_environment_platformdirs, res:exec_d0e7a1d7392a_environment_psutil, res:exec_d0e7a1d7392a_environment_pyparsing, res:exec_d0e7a1d7392a_environment_python_dateutil, res:exec_d0e7a1d7392a_environment_pytz, res:exec_d0e7a1d7392a_environment_pyzmq, res:exec_d0e7a1d7392a_environment_rdflib, res:exec_d0e7a1d7392a_environment_setuptools, res:exec_d0e7a1d7392a_environment_starvers, res:exec_d0e7a1d7392a_environment_tornado, res:exec_d0e7a1d7392a_environment_traitlets, res:exec_d0e7a1d7392a_environment_typing_extensions, res:exec_d0e7a1d7392a_environment_tzdata .
+
+res:exec_d0e7a1d7392a_environment_Pygments
+    a sc:SoftwareApplication ;
+    sc:name "Pygments" ;
+    sc:softwareVersion "2.21.0" .
+
+res:exec_d0e7a1d7392a_environment_SPARQLWrapper
+    a sc:SoftwareApplication ;
+    sc:name "SPARQLWrapper" ;
+    sc:softwareVersion "2.0.0" .
+
+res:exec_d0e7a1d7392a_environment_colorama
+    a sc:SoftwareApplication ;
+    sc:name "colorama" ;
+    sc:softwareVersion "0.4.6" .
+
+res:exec_d0e7a1d7392a_environment_comm
+    a sc:SoftwareApplication ;
+    sc:name "comm" ;
+    sc:softwareVersion "0.2.3" .
+
+res:exec_d0e7a1d7392a_environment_debugpy
+    a sc:SoftwareApplication ;
+    sc:name "debugpy" ;
+    sc:softwareVersion "1.8.22" .
+
+res:exec_d0e7a1d7392a_environment_ipykernel
+    a sc:SoftwareApplication ;
+    sc:name "ipykernel" ;
+    sc:softwareVersion "7.4.0" .
+
+res:exec_d0e7a1d7392a_environment_ipython
+    a sc:SoftwareApplication ;
+    sc:name "ipython" ;
+    sc:softwareVersion "9.19.1" .
+
+res:exec_d0e7a1d7392a_environment_isodate
+    a sc:SoftwareApplication ;
+    sc:name "isodate" ;
+    sc:softwareVersion "0.7.2" .
+
+res:exec_d0e7a1d7392a_environment_jupyter_client
+    a sc:SoftwareApplication ;
+    sc:name "jupyter_client" ;
+    sc:softwareVersion "8.10.0" .
+
+res:exec_d0e7a1d7392a_environment_jupyter_core
+    a sc:SoftwareApplication ;
+    sc:name "jupyter_core" ;
+    sc:softwareVersion "5.9.1" .
+
+res:exec_d0e7a1d7392a_environment_numpy
+    a sc:SoftwareApplication ;
+    sc:name "numpy" ;
+    sc:softwareVersion "2.5.5" .
+
+res:exec_d0e7a1d7392a_environment_packaging
+    a sc:SoftwareApplication ;
+    sc:name "packaging" ;
+    sc:softwareVersion "26.4" .
+
+res:exec_d0e7a1d7392a_environment_pandas
+    a sc:SoftwareApplication ;
+    sc:name "pandas" ;
+    sc:softwareVersion "2.3.3" .
+
+res:exec_d0e7a1d7392a_environment_platformdirs
+    a sc:SoftwareApplication ;
+    sc:name "platformdirs" ;
+    sc:softwareVersion "4.14.10" .
+
+res:exec_d0e7a1d7392a_environment_psutil
+    a sc:SoftwareApplication ;
+    sc:name "psutil" ;
+    sc:softwareVersion "7.2.2" .
+
+res:exec_d0e7a1d7392a_environment_pyparsing
+    a sc:SoftwareApplication ;
+    sc:name "pyparsing" ;
+    sc:softwareVersion "3.3.3" .
+
+res:exec_d0e7a1d7392a_environment_python_dateutil
+    a sc:SoftwareApplication ;
+    sc:name "python-dateutil" ;
+    sc:softwareVersion "4.0.0" .
+
+res:exec_d0e7a1d7392a_environment_pytz
+    a sc:SoftwareApplication ;
+    sc:name "pytz" ;
+    sc:softwareVersion "2026.6" .
+
+res:exec_d0e7a1d7392a_environment_pyzmq
+    a sc:SoftwareApplication ;
+    sc:name "pyzmq" ;
+    sc:softwareVersion "27.3.0" .
+
+res:exec_d0e7a1d7392a_environment_rdflib
+    a sc:SoftwareApplication ;
+    sc:name "rdflib" ;
+    sc:softwareVersion "6.2.0" .
+
+res:exec_d0e7a1d7392a_environment_setuptools
+    a sc:SoftwareApplication ;
+    sc:name "setuptools" ;
+    sc:softwareVersion "65.4.0" .
+
+res:exec_d0e7a1d7392a_environment_starvers
+    a sc:SoftwareApplication ;
+    sc:name "starvers" ;
+    sc:softwareVersion "0.8.5" .
+
+res:exec_d0e7a1d7392a_environment_tornado
+    a sc:SoftwareApplication ;
+    sc:name "tornado" ;
+    sc:softwareVersion "6.6.2" .
+
+res:exec_d0e7a1d7392a_environment_traitlets
+    a sc:SoftwareApplication ;
+    sc:name "traitlets" ;
+    sc:softwareVersion "5.16.1" .
+
+res:exec_d0e7a1d7392a_environment_typing_extensions
+    a sc:SoftwareApplication ;
+    sc:name "typing_extensions" ;
+    sc:softwareVersion "4.16.0" .
+
+res:exec_d0e7a1d7392a_environment_tzdata
+    a sc:SoftwareApplication ;
+    sc:name "tzdata" ;
+    sc:softwareVersion "2026.6" .
+
+res:bi2025_project
+    beam:hasStakeholder res:student_a, res:student_b ;
+    bi:hasStudent res:student_a, res:student_b ;
+    bi:groupNumber "16" .
+
+res:student_a
+    a bi:Student, beam:Stakeholder, prov:Person ;
+    rdfs:label "Student A"@en ;
+    bi:studentRole bi:StudentA ;
+    bi:studentId "12536863" .
+
+res:student_b
+    a bi:Student, beam:Stakeholder, prov:Person ;
+    rdfs:label "Student B"@en ;
+    bi:studentRole bi:StudentB ;
+    bi:studentId "12308859" .
+
+res:exec_d0e7a1d7392a_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-10T12:07:21+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:21+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_a, res:exec_d0e7a1d7392a_environment ;
+    prov:used res:exec_d0e7a1d7392a_ctgDataFile_file .
+
+res:exec_d0e7a1d7392a_ctgDataFile_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "cardiotocography.zip" ;
+    sc:contentSize "338866 B" ;
+    sc:sha256 "ba2853564e282779907242b7bd8a83265d9fc4e79bb008573967daa16677bb6c" ;
+    sc:encodingFormat "application/x-zip-compressed" ;
+    prov:wasAttributedTo res:student_a ;
+    rdfs:comment "Source: UCI Machine Learning Repository, dataset id 193 'Cardiotocography' (DOI 10.24432/C51G7Q), donated 2010 by D. Ayres de Campos et al., Faculty of Medicine, University of Porto. Licence CC BY 4.0."@en ;
+    rdfs:comment "Data provenance: 2,126 fetal cardiotocograms (CTGs) recorded 1980 and 1995-1998, processed automatically with the SisPorto 2.0 software, which extracted the 21 diagnostic features (baseline, accelerations, decelerations, variability, histogram). Each CTG segment was classified by three expert obstetricians; the consensus label is given twice: CLASS = morphologic FHR pattern (10 classes, A to SUSP) and NSP = fetal state (1 normal, 2 suspect, 3 pathologic)."@en ;
+    rdfs:comment "File structure: the zip holds one Excel file CTG.xls with the sheets 'Description', 'Data' (features normalised per second) and 'Raw Data' (event counts per segment plus segment start b and end e in seconds, recording file name and date). We use 'Raw Data', because it keeps the recording id (FileName) needed for a leakage-free split and the raw counts, from which we derive the rates ourselves."@en ;
+    rdfs:comment "Cleansing applied before publication: SisPorto already removed signal-loss artefacts when computing the features; the UCI page reports no missing values. No further information on preprocessing by the donors is available."@en .
+
+res:ctgDataFile
+    sc:distribution res:exec_d0e7a1d7392a_ctgDataFile_file .
+
+res:exec_d0e7a1d7392a_01_dataExploration
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Exploration"@en ;
+    pplan:correspondsToStep res:dataExploration ;
+    prov:startedAtTime "2026-12-10T12:07:26+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:26+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:used res:exec_d0e7a1d7392a_ctgDataFile_file ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en .
+
+res:exec_d0e7a1d7392a_02_dataIngestion
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion"@en ;
+    pplan:correspondsToStep res:dataIngestion ;
+    prov:startedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:used res:exec_d0e7a1d7392a_ctgDataFile_file ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en .
+
+res:exec_d0e7a1d7392a_03_dataCleaning
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Cleaning"@en ;
+    pplan:correspondsToStep res:dataCleaning ;
+    prov:startedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en .
+
+res:exec_d0e7a1d7392a_04_featureEngineering
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Feature Engineering"@en ;
+    pplan:correspondsToStep res:featureEngineering ;
+    prov:startedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en .
+
+res:exec_d0e7a1d7392a_05_dataSplitting
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Splitting"@en ;
+    pplan:correspondsToStep res:dataSplitting ;
+    prov:startedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:27+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en .
+
+res:exec_d0e7a1d7392a_06_modelTuning
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Model Tuning"@en ;
+    pplan:correspondsToStep res:modelTuning ;
+    prov:startedAtTime "2026-12-10T12:07:28+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:28+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.015625"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: modeling; status: ok"@en .
+
+res:exec_d0e7a1d7392a_07_finalModelTraining
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Final Model Training"@en ;
+    pplan:correspondsToStep res:finalModelTraining ;
+    prov:startedAtTime "2026-12-10T12:07:28+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:28+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: modeling; status: ok"@en .
+
+res:exec_d0e7a1d7392a_08_modelEvaluation
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Model Evaluation"@en ;
+    pplan:correspondsToStep res:modelEvaluation ;
+    prov:startedAtTime "2026-12-10T12:07:28+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:28+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: evaluation; status: ok"@en .
+
+res:exec_d0e7a1d7392a_09_subgroupAnalysis
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Subgroup Analysis"@en ;
+    pplan:correspondsToStep res:subgroupAnalysis ;
+    prov:startedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: evaluation; status: ok"@en .
+
+res:exec_d0e7a1d7392a_10_resultsDashboard
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Results Dashboard"@en ;
+    pplan:correspondsToStep res:resultsDashboard ;
+    prov:startedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: deployment; status: ok"@en .
+
+res:exec_d0e7a1d7392a_compile_results
+    a prov:Activity ;
+    rdfs:label "Compile results"@en ;
+    prov:startedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:07:29+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.0"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_d0e7a1d7392a_environment ;
+    rdfs:comment "phase: -; status: ok"@en .
+

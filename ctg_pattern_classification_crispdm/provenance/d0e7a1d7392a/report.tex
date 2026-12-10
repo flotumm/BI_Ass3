@@ -1,0 +1,204 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{CTG Pattern Classification}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12536863}\country{}}
+\renewcommand{\shortauthors}{Student A}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{d0e7a1d7392a}. The run executed 12 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & CTG Pattern Classification (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12536863) and Student B (12308859), group 16 \\
+Run & \texttt{d0e7a1d7392a} \\
+Execution bundle & \texttt{provenance/\allowbreak{}d0e7a1d7392a/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (251 triples) \\
+Generated & 2026-12-10 12:07:29+01:00 \\
+Git commit & \texttt{c2727c8c\allowbreak{}c8edacfb\allowbreak{}bacfecf1\allowbreak{}0f861ab5\allowbreak{}8bd4e6ee} \\
+Environment & Python 3.12.9 on Windows-11-10.0.26200-SP0 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & -- \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Improve early detection of fetal distress}
+\begin{itemize}
+\item Missed pathologic rate of 10\% or lower (measured by Missed Pathologic Rate): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Reduce clinician review workload}
+\begin{itemize}
+\item Automation rate of 50\% or higher (measured by Automation Rate): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Classify CTG pattern}
+\begin{itemize}
+\item Accuracy of 85\% or higher (measured by Classification Accuracy): \emph{not evaluated}
+\item Fast enough for bedside use (measured by Prediction Time per Recording): \emph{not evaluated}
+\item Macro F1 of 75\% or higher (measured by Macro F1 Score): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Class imbalance}, impact High, likelihood High
+\begin{itemize}
+\item Every class recognised reliably (measured by Minimum Per-Class Recall): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Data quality issues}, impact Medium, likelihood Low
+\begin{itemize}
+\item Data Quality Score of 95\% or higher (measured by Data Quality Score): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Subgroup bias}, impact High, likelihood Medium
+\begin{itemize}
+\item Comparable subgroup performance (measured by Subgroup Accuracy Gap): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+\subsection{Source datasets}
+\paragraph{cardiotocography}
+2,126 fetal cardiotocograms (CTGs) with 21 diagnostic features, classified by three expert obstetricians into 10 FHR pattern classes and 3 fetal states (Ayres de Campos et al., 2000). Source:~\cite{data:ctgDataFile}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: cardiotocography}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}ctgDataFile} \\
+URL & \url{https://archive.ics.uci.edu/static/public/193/cardiotocography.zip} \\
+License & \url{https://creativecommons.org/licenses/by/4.0/} \\
+File & \texttt{cardiotocography.\allowbreak{}zip} \\
+Size & 338866 B \\
+SHA-256 & \texttt{ba285356\allowbreak{}4e282779\allowbreak{}907242b7\allowbreak{}bd8a8326\allowbreak{}5d9fc4e7\allowbreak{}9bb00857\allowbreak{}3967daa1\allowbreak{}6677bb6c} \\
+Note & Source: UCI Machine Learning Repository, dataset id 193 'Cardiotocography' (DOI 10.24432/C51G7Q), donated 2010 by D. Ayres de Campos et al., Faculty of Medicine, University of Porto. Licence CC BY 4.0. \\
+Note & Data provenance: 2,126 fetal cardiotocograms (CTGs) recorded 1980 and 1995-1998, processed automatically with the SisPorto 2.0 software, which extracted the 21 diagnostic features (baseline, accelerations, decelerations, variability, histogram). Each CTG segment was classified by three expert obstetricians; the consensus label is given twice: CLASS = morphologic FHR pattern (10 classes, A to SUSP) and NSP = fetal state (1 normal, 2 suspect, 3 pathologic). \\
+Note & File structure: the zip holds one Excel file CTG.xls with the sheets 'Description', 'Data' (features normalised per second) and 'Raw Data' (event counts per segment plus segment start b and end e in seconds, recording file name and date). We use 'Raw Data', because it keeps the recording id (FileName) needed for a leakage-free split and the raw counts, from which we derive the rates ourselves. \\
+Note & Cleansing applied before publication: SisPorto already removed signal-loss artefacts when computing the features; the UCI page reports no missing values. No further information on preprocessing by the donors is available. \\
+Attributed to & Student A \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:ctgDataFile} \emph{cardiotocography}. Dataset. \url{https://archive.ics.uci.edu/static/public/193/cardiotocography.zip} License: \url{https://creativecommons.org/licenses/by/4.0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student A & 12:07:21 & -- & cardiotocography.zip $\rightarrow$ -- \\
+Data Exploration & Data Understanding & -- & 12:07:26 & 0 & cardiotocography.zip $\rightarrow$ -- \\
+Data Ingestion & Data Understanding & -- & 12:07:27 & 0 & cardiotocography.zip $\rightarrow$ -- \\
+Data Cleaning & Data Preparation & -- & 12:07:27 & 0 & -- $\rightarrow$ -- \\
+Feature Engineering & Data Preparation & -- & 12:07:27 & 0 & -- $\rightarrow$ -- \\
+Data Splitting & Data Preparation & -- & 12:07:27 & 0 & -- $\rightarrow$ -- \\
+Model Tuning & Modeling & -- & 12:07:28 & 0.01562 & -- $\rightarrow$ -- \\
+Final Model Training & Modeling & -- & 12:07:28 & 0 & -- $\rightarrow$ -- \\
+Model Evaluation & Evaluation & -- & 12:07:28 & 0 & -- $\rightarrow$ -- \\
+Subgroup Analysis & Evaluation & -- & 12:07:29 & 0 & -- $\rightarrow$ -- \\
+Results Dashboard & Deployment & -- & 12:07:29 & 0 & -- $\rightarrow$ -- \\
+Compile results & Results & -- & 12:07:29 & 0 & -- $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+\emph{None.}
+
+\section{Software environment}\label{app:environment}
+Python 3.12.9 on Windows-11-10.0.26200-SP0, with these imported packages:
+\begin{multicols}{3}\footnotesize
+colorama \hfill 0.4.6\\
+comm \hfill 0.2.3\\
+debugpy \hfill 1.8.22\\
+ipykernel \hfill 7.4.0\\
+ipython \hfill 9.19.1\\
+isodate \hfill 0.7.2\\
+jupyter\_client \hfill 8.10.0\\
+jupyter\_core \hfill 5.9.1\\
+numpy \hfill 2.5.5\\
+packaging \hfill 26.4\\
+pandas \hfill 2.3.3\\
+platformdirs \hfill 4.14.10\\
+psutil \hfill 7.2.2\\
+Pygments \hfill 2.21.0\\
+pyparsing \hfill 3.3.3\\
+python-dateutil \hfill 4.0.0\\
+pytz \hfill 2026.6\\
+pyzmq \hfill 27.3.0\\
+rdflib \hfill 6.2.0\\
+setuptools \hfill 65.4.0\\
+SPARQLWrapper \hfill 2.0.0\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.6.2\\
+traitlets \hfill 5.16.1\\
+typing\_extensions \hfill 4.16.0\\
+tzdata \hfill 2026.6\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}d0e7a1d7392a}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataExploration.\allowbreak{}trace.\allowbreak{}ttl} & 1157 \\
+\texttt{02\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 1151 \\
+\texttt{03\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 1090 \\
+\texttt{04\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 1108 \\
+\texttt{05\_\allowbreak{}dataSplitting.\allowbreak{}trace.\allowbreak{}ttl} & 1093 \\
+\texttt{06\_\allowbreak{}modelTuning.\allowbreak{}trace.\allowbreak{}ttl} & 1084 \\
+\texttt{07\_\allowbreak{}finalModelTraining.\allowbreak{}trace.\allowbreak{}ttl} & 1101 \\
+\texttt{08\_\allowbreak{}modelEvaluation.\allowbreak{}trace.\allowbreak{}ttl} & 1093 \\
+\texttt{09\_\allowbreak{}subgroupAnalysis.\allowbreak{}trace.\allowbreak{}ttl} & 1096 \\
+\texttt{10\_\allowbreak{}resultsDashboard.\allowbreak{}trace.\allowbreak{}ttl} & 1096 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1013 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 2795 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 13,889 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}
