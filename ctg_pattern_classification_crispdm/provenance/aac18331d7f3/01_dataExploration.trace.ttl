@@ -1,0 +1,619 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr16/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_aac18331d7f3_01_dataExploration
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Exploration"@en ;
+    pplan:correspondsToStep res:dataExploration ;
+    prov:startedAtTime "2026-12-10T13:01:13+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T13:01:18+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "4.5"^^xsd:decimal ;
+    prov:used res:exec_aac18331d7f3_ctgDataFile_file ;
+    prov:wasAssociatedWith res:student_a, res:exec_aac18331d7f3_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en ;
+    rdfs:comment "2a: The sheet holds 2126 CTG segments and 40 columns: 21 diagnostic features (bpm for heart-rate levels, ms for variability, % of time for abnormal variability, event counts per segment for AC/FM/UC/DL/DS/DP/DR), 5 meta columns (FileName, Date, SegFile, b, e), the expert baseline LBE, 10 one-hot class indicators and the two labels CLASS and NSP. All features are numeric; Tendency is ordinal (-1/0/1), CLASS nominal and NSP ordinal."@en ;
+    rdfs:comment "2b: Class distribution {'A': 384, 'B': 579, 'C': 53, 'D': 81, 'SH': 72, 'AD': 332, 'DE': 252, 'LD': 107, 'FS': 69, 'SUSP': 197}; the largest class B is 10.9 times the smallest class C. NSP: {1: 1655, 2: 295, 3: 176}. Strongest correlations: Mean-Median 0.95; Mode-Median 0.93; Width-Min -0.90; Mode-Mean 0.89; LB-Median 0.79; Width-Nmax 0.75; LB-Mean 0.72; LB-Mode 0.71. The histogram statistics Mode/Mean/Median and LB are near-collinear, Width = Max - Min exactly."@en ;
+    rdfs:comment "2c: No missing values in the 2,126 segments (the sheet's empty first row and 3 summary rows at the end are not data). LBE equals LB in every row and DR is always 0. 16 segments repeat another segment of the same recording feature by feature, some with a different CLASS (label noise). Strongly right-skewed: FM (max 564 movements), DP, Variance, ALTV - these are clinically plausible extremes, not errors. One segment (Variab10.txt) has a histogram Mean above its Max - an internal inconsistency. Otherwise all values are within physiological ranges (LB 106-160 bpm). Segment length varies from 1.9 to 60.0 min, so raw event counts are not comparable between segments."@en ;
+    rdfs:comment "2c: The 2,126 segments come from only 352 recordings (median 4 segments per recording, max 34). Segments of the same recording are strongly dependent; a random split would leak information."@en ;
+    rdfs:comment "2d: Boxplots by CLASS show that variability features separate the classes best: ASTV is highest for FS, SUSP and LD; MSTV is very low for FS and SUSP (flat traces) and highest for LD; ALTV is high mainly for FS and SUSP; Variance is highest for LD; prolonged decelerations (DP) occur almost only in LD. The calm/active classes A, B, C and D overlap strongly. Hypotheses: H1 variability and deceleration features dominate the model; H2 the rare classes C and D are confused with A and B; H3 recordings, not segments, are the unit of independence."@en ;
+    rdfs:comment "2e: No direct personal attributes (age, ethnicity, parity) are present - the data are pseudonymised. Sensitive in a medical sense: the labels themselves (pathologic state). Minority classes: C (53), FS (69), SH (72), D (81); NSP pathologic only 176 segments. Only 7 segments have a baseline outside 110-160 bpm, so we use LB >= 140 bpm (598 segments, upper-normal/elevated baseline) as subgroup for the bias analysis. Evaluation must report macro-averaged metrics and per-class recall, not only accuracy."@en ;
+    rdfs:comment "2f: Risks of bias: (1) selection bias - one hospital (Porto), 1995-1998, one device/software (SisPorto 2.0), so the data may not represent other populations or modern CTG devices; (2) label bias - consensus of three obstetricians from one institution; duplicate segments with different labels show inter-rater disagreement; (3) dependency bias - unequal numbers of segments per recording give some fetuses more weight; (4) the 1980 recordings (56) may differ in technology. Questions for an expert: How were segments chosen within a recording? How were disagreements between the three experts resolved? What gestational ages and labour stages are covered? Were any recordings excluded (e.g. poor signal)? Is LBE an independent expert reading?"@en ;
+    rdfs:comment "2g: Required preparation: remove the empty and summary rows; drop LBE (copy of LB), DR (constant), SegFile/Date and the one-hot class indicators (target leakage); keep NSP only as an evaluation label; remove duplicate segments and segments with contradicting labels; convert the event counts to rates per minute using e-b; split by recording (FileName), stratified by CLASS; handle class imbalance in modeling (class weights)."@en .
+
+res:exec_aac18331d7f3_explorationSummary
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:explorationSummary ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration ;
+    prov:wasDerivedFrom res:exec_aac18331d7f3_ctgDataFile_file ;
+    prov:generatedAtTime "2026-12-10T13:01:18+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_aac18331d7f3_explorationSummary_records ;
+    sc:sha256 "a71ef3d0690ddde0bc8409c53be4ec1ea5cba93c9fc6bee1524635098ac08f9a" ;
+    sc:size "2126"^^xsd:integer ;
+    sc:numberOfItems "21"^^xsd:integer ;
+    sc:keywords "class imbalance" ;
+    sc:keywords "grouped data: several segments per recording" .
+
+res:exec_aac18331d7f3_explorationSummary_records
+    a cr:RecordSet ;
+    cr:field res:exec_aac18331d7f3_explorationSummary_field_attribute, res:exec_aac18331d7f3_explorationSummary_field_type, res:exec_aac18331d7f3_explorationSummary_field_unit, res:exec_aac18331d7f3_explorationSummary_field_semantics, res:exec_aac18331d7f3_explorationSummary_field_missing, res:exec_aac18331d7f3_explorationSummary_field_distinct, res:exec_aac18331d7f3_explorationSummary_field_mean, res:exec_aac18331d7f3_explorationSummary_field_std, res:exec_aac18331d7f3_explorationSummary_field_min, res:exec_aac18331d7f3_explorationSummary_field_median, res:exec_aac18331d7f3_explorationSummary_field_max, res:exec_aac18331d7f3_explorationSummary_field_skew, res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers .
+
+res:exec_aac18331d7f3_explorationSummary_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "40"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_attribute
+    a cr:Field ;
+    sc:name "attribute" ;
+    cr:dataType sc:Text .
+
+res:exec_aac18331d7f3_explorationSummary_field_attribute_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_attribute ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_attribute_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_attribute ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "40"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_type
+    a cr:Field ;
+    sc:name "type" ;
+    cr:dataType sc:Text .
+
+res:exec_aac18331d7f3_explorationSummary_field_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_unit
+    a cr:Field ;
+    sc:name "unit" ;
+    cr:dataType sc:Text .
+
+res:exec_aac18331d7f3_explorationSummary_field_unit_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_unit ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_unit_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_unit ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_semantics
+    a cr:Field ;
+    sc:name "semantics" ;
+    cr:dataType sc:Text .
+
+res:exec_aac18331d7f3_explorationSummary_field_semantics_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_semantics ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_semantics_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_semantics ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "40"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing
+    a cr:Field ;
+    sc:name "missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_missing_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_missing ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct
+    a cr:Field ;
+    sc:name "distinct" ;
+    cr:dataType sc:Integer .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "27"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2126"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "153.1"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "20.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_distinct_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_distinct ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "391.61164698114135"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean
+    a cr:Field ;
+    sc:name "mean" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1702.877"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "99.94978378378379"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2.722"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_mean_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_mean ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "308.98159241639974"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std
+    a cr:Field ;
+    sc:name "std" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "930.919"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "56.91505405405405"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2.847"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_std_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_std ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "207.67915573974867"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min
+    a cr:Field ;
+    sc:name "min" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "287.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "24.24864864864865"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_min_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_min ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "56.638020316262335"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median
+    a cr:Field ;
+    sc:name "median" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "16"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1241.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "77.24594594594596"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_median_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_median ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "220.05402189588025"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max
+    a cr:Field ;
+    sc:name "max" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "3599.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "257.7756756756757"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "16.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_max_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_max ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "782.3929182696879"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew
+    a cr:Field ;
+    sc:name "skew" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "34"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "17.35"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.3275675675675678"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.66"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_skew_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_skew ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.3744015151705917"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers
+    a cr:Field ;
+    sc:name "iqr_outliers" ;
+    cr:dataType sc:Float .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "26"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "502.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "108.75675675675676"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+
+res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_aac18331d7f3_explorationSummary_field_iqr_outliers ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "141.13476723515905"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_aac18331d7f3_01_dataExploration .
+

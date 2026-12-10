@@ -1,0 +1,512 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{CTG Pattern Classification}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12536863}\country{}}
+\author{Student B}
+\affiliation{\department{Student ID 12308859}\country{}}
+\renewcommand{\shortauthors}{Student A and Student B}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{aac18331d7f3}. The run executed 12 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & CTG Pattern Classification (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12536863) and Student B (12308859), group 16 \\
+Run & \texttt{aac18331d7f3} \\
+Execution bundle & \texttt{provenance/\allowbreak{}aac18331d7f3/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (7,619 triples) \\
+Generated & 2026-12-10 13:01:30+01:00 \\
+Git commit & \texttt{11d90cce\allowbreak{}6d6d696a\allowbreak{}2431e723\allowbreak{}92adc508\allowbreak{}fe0e62df} \\
+Environment & Python 3.12.9 on Windows-11-10.0.26200-SP0 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets, Data Exploration, Data Ingestion \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Data Cleaning, Feature Engineering, Data Splitting \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Improve early detection of fetal distress}
+\begin{itemize}
+\item Missed pathologic rate of 10\% or lower (measured by Missed Pathologic Rate): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Reduce clinician review workload}
+\begin{itemize}
+\item Automation rate of 50\% or higher (measured by Automation Rate): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Classify CTG pattern}
+\begin{itemize}
+\item Accuracy of 85\% or higher (measured by Classification Accuracy): \emph{not evaluated}
+\item Fast enough for bedside use (measured by Prediction Time per Recording): \emph{not evaluated}
+\item Macro F1 of 75\% or higher (measured by Macro F1 Score): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Class imbalance}, impact High, likelihood High
+\begin{itemize}
+\item Every class recognised reliably (measured by Minimum Per-Class Recall): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Data quality issues}, impact Medium, likelihood Low
+\begin{itemize}
+\item Data Quality Score of 95\% or higher (measured by Data Quality Score): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Subgroup bias}, impact High, likelihood Medium
+\begin{itemize}
+\item Comparable subgroup performance (measured by Subgroup Accuracy Gap): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{cardiotocography}
+2,126 fetal cardiotocograms (CTGs) with 21 diagnostic features, classified by three expert obstetricians into 10 FHR pattern classes and 3 fetal states (Ayres de Campos et al., 2000). Source:~\cite{data:ctgDataFile}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: cardiotocography}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}ctgDataFile} \\
+URL & \url{https://archive.ics.uci.edu/static/public/193/cardiotocography.zip} \\
+License & \url{https://creativecommons.org/licenses/by/4.0/} \\
+File & \texttt{cardiotocography.\allowbreak{}zip} \\
+Size & 338866 B \\
+SHA-256 & \texttt{ba285356\allowbreak{}4e282779\allowbreak{}907242b7\allowbreak{}bd8a8326\allowbreak{}5d9fc4e7\allowbreak{}9bb00857\allowbreak{}3967daa1\allowbreak{}6677bb6c} \\
+Note & Source: UCI Machine Learning Repository, dataset id 193 'Cardiotocography' (DOI 10.24432/C51G7Q), donated 2010 by D. Ayres de Campos et al., Faculty of Medicine, University of Porto. Licence CC BY 4.0. \\
+Note & Data provenance: 2,126 fetal cardiotocograms (CTGs) recorded 1980 and 1995-1998, processed automatically with the SisPorto 2.0 software, which extracted the 21 diagnostic features (baseline, accelerations, decelerations, variability, histogram). Each CTG segment was classified by three expert obstetricians; the consensus label is given twice: CLASS = morphologic FHR pattern (10 classes, A to SUSP) and NSP = fetal state (1 normal, 2 suspect, 3 pathologic). \\
+Note & File structure: the zip holds one Excel file CTG.xls with the sheets 'Description', 'Data' (features normalised per second) and 'Raw Data' (event counts per segment plus segment start b and end e in seconds, recording file name and date). We use 'Raw Data', because it keeps the recording id (FileName) needed for a leakage-free split and the raw counts, from which we derive the rates ourselves. \\
+Note & Cleansing applied before publication: SisPorto already removed signal-loss artefacts when computing the features; the UCI page reports no missing values. No further information on preprocessing by the donors is available. \\
+Attributed to & Student A \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:ctgDataFile} \emph{cardiotocography}. Dataset. \url{https://archive.ics.uci.edu/static/public/193/cardiotocography.zip} License: \url{https://creativecommons.org/licenses/by/4.0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student A & 13:01:13 & -- & cardiotocography.zip $\rightarrow$ -- \\
+Data Exploration & Data Understanding & Student A & 13:01:13 & 4.5 & cardiotocography.zip $\rightarrow$ exploration\_\allowbreak{}summary \\
+Data Ingestion & Data Understanding & Student A & 13:01:19 & 0.3594 & cardiotocography.zip $\rightarrow$ raw\_\allowbreak{}data \\
+Data Cleaning & Data Preparation & Student B & 13:01:21 & 0.0625 & raw\_\allowbreak{}data $\rightarrow$ clean\_\allowbreak{}data \\
+Feature Engineering & Data Preparation & Student B & 13:01:23 & 0.01562 & clean\_\allowbreak{}data $\rightarrow$ feature\_\allowbreak{}data \\
+Data Splitting & Data Preparation & Student B & 13:01:24 & 0.1562 & feature\_\allowbreak{}data $\rightarrow$ test\_\allowbreak{}data, training\_\allowbreak{}data, validation\_\allowbreak{}data \\
+Model Tuning & Modeling & -- & 13:01:29 & 0 & training\_\allowbreak{}data, validation\_\allowbreak{}data $\rightarrow$ -- \\
+Final Model Training & Modeling & -- & 13:01:29 & 0 & training\_\allowbreak{}data, validation\_\allowbreak{}data $\rightarrow$ -- \\
+Model Evaluation & Evaluation & -- & 13:01:29 & 0 & test\_\allowbreak{}data $\rightarrow$ -- \\
+Subgroup Analysis & Evaluation & -- & 13:01:29 & 0 & -- $\rightarrow$ -- \\
+Results Dashboard & Deployment & -- & 13:01:30 & 0 & -- $\rightarrow$ -- \\
+Compile results & Results & -- & 13:01:30 & 0 & exploration\_\allowbreak{}summary, raw\_\allowbreak{}data, clean\_\allowbreak{}data, feature\_\allowbreak{}data, test\_\allowbreak{}data, training\_\allowbreak{}data, validation\_\allowbreak{}data $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Exploration}] 2a: The sheet holds 2126 CTG segments and 40 columns: 21 diagnostic features (bpm for heart-rate levels, ms for variability, \% of time for abnormal variability, event counts per segment for AC/FM/UC/DL/DS/DP/DR), 5 meta columns (FileName, Date, SegFile, b, e), the expert baseline LBE, 10 one-hot class indicators and the two labels CLASS and NSP. All features are numeric; Tendency is ordinal (-1/0/1), CLASS nominal and NSP ordinal. \newline 2b: Class distribution \{'A': 384, 'B': 579, 'C': 53, 'D': 81, 'SH': 72, 'AD': 332, 'DE': 252, 'LD': 107, 'FS': 69, 'SUSP': 197\}; the largest class B is 10.9 times the smallest class C. NSP: \{1: 1655, 2: 295, 3: 176\}. Strongest correlations: Mean-Median 0.95; Mode-Median 0.93; Width-Min -0.90; Mode-Mean 0.89; LB-Median 0.79; Width-Nmax 0.75; LB-Mean 0.72; LB-Mode 0.71. The histogram statistics Mode/Mean/Median and LB are near-collinear, Width = Max - Min exactly. \newline 2c: No missing values in the 2,126 segments (the sheet's empty first row and 3 summary rows at the end are not data). LBE equals LB in every row and DR is always 0. 16 segments repeat another segment of the same recording feature by feature, some with a different CLASS (label noise). Strongly right-skewed: FM (max 564 movements), DP, Variance, ALTV - these are clinically plausible extremes, not errors. One segment (Variab10.txt) has a histogram Mean above its Max - an internal inconsistency. Otherwise all values are within physiological ranges (LB 106-160 bpm). Segment length varies from 1.9 to 60.0 min, so raw event counts are not comparable between segments. \newline 2c: The 2,126 segments come from only 352 recordings (median 4 segments per recording, max 34). Segments of the same recording are strongly dependent; a random split would leak information. \newline 2d: Boxplots by CLASS show that variability features separate the classes best: ASTV is highest for FS, SUSP and LD; MSTV is very low for FS and SUSP (flat traces) and highest for LD; ALTV is high mainly for FS and SUSP; Variance is highest for LD; prolonged decelerations (DP) occur almost only in LD. The calm/active classes A, B, C and D overlap strongly. Hypotheses: H1 variability and deceleration features dominate the model; H2 the rare classes C and D are confused with A and B; H3 recordings, not segments, are the unit of independence. \newline 2e: No direct personal attributes (age, ethnicity, parity) are present - the data are pseudonymised. Sensitive in a medical sense: the labels themselves (pathologic state). Minority classes: C (53), FS (69), SH (72), D (81); NSP pathologic only 176 segments. Only 7 segments have a baseline outside 110-160 bpm, so we use LB \textgreater{}= 140 bpm (598 segments, upper-normal/elevated baseline) as subgroup for the bias analysis. Evaluation must report macro-averaged metrics and per-class recall, not only accuracy. \newline 2f: Risks of bias: (1) selection bias - one hospital (Porto), 1995-1998, one device/software (SisPorto 2.0), so the data may not represent other populations or modern CTG devices; (2) label bias - consensus of three obstetricians from one institution; duplicate segments with different labels show inter-rater disagreement; (3) dependency bias - unequal numbers of segments per recording give some fetuses more weight; (4) the 1980 recordings (56) may differ in technology. Questions for an expert: How were segments chosen within a recording? How were disagreements between the three experts resolved? What gestational ages and labour stages are covered? Were any recordings excluded (e.g. poor signal)? Is LBE an independent expert reading? \newline 2g: Required preparation: remove the empty and summary rows; drop LBE (copy of LB), DR (constant), SegFile/Date and the one-hot class indicators (target leakage); keep NSP only as an evaluation label; remove duplicate segments and segments with contradicting labels; convert the event counts to rates per minute using e-b; split by recording (FileName), stratified by CLASS; handle class imbalance in modeling (class weights).
+\item[{Data Ingestion}] Loaded the sheet 'Raw Data' of CTG.xls from the UCI zip unchanged: 2130 rows x 40 columns, including one empty row after the header and 3 summary rows at the end, which are removed in Data Cleaning. Read with pandas.read\_excel (xlrd engine).
+\item[{Data Cleaning}] Kept the 2126 rows with a CLASS label (removed the empty row and 3 summary rows of the Excel sheet). Plausibility checks: LBE differs from LB: 0, DR not zero: 0, Width != Max - Min: 0, Min \textgreater{} Mode/Mean/Median or Max \textless{} them: 1, segment end \textless{}= start: 0, percentages outside 0-100: 0, baseline outside 50-240 bpm: 0, one-hot does not match CLASS: 0 - LBE and DR are therefore redundant and were removed. Removed 1 segment whose histogram Mean (137 bpm) lies above its histogram Max (126 bpm), which is impossible; the true value cannot be recovered, so the row is dropped instead of imputed (it is one of 69 FS segments). \newline Removed 13 segments that repeat another segment of the same recording in all 21 features and CLASS (same signal window analysed twice; keeping them would overweight these windows), and 6 segments whose identical feature vectors carry contradicting CLASS labels (ambiguous ground truth; no way to decide which label is right). \newline Removed columns: LBE (identical to LB), DR (always 0), SegFile (segment id) and Date (not a predictor; temporal effects are discussed in data understanding), and the one-hot indicators A..SUSP, which encode the target CLASS (target leakage). Kept FileName as recording\_id for the grouped split (not a feature), b and e for the rate features, and NSP only as evaluation label for the missed-pathologic metric (not a feature: it is a second expert label and would leak). All count columns cast to int. \newline Data Quality Score = valid, non-duplicate segments / all segments = 2106/2126 = 99.06 \% (target \textgreater{}= 95 \%). \newline Considered but not applied: (1) outlier removal - extreme FM, DP and Variance values are clinically plausible and occur mainly in the rare pathologic classes, removing them would remove exactly the cases we need to detect; (2) imputation - no missing values; (3) winsorizing/log-transforming skewed counts - not needed for tree-based models and it would hide extreme events; (4) removing the 56 recordings from 1980 - no evidence that they differ, kept to preserve rare classes.
+\item[{Feature Engineering}] Derived attributes (applied): the six event counts AC, FM, UC, DL, DS, DP are divided by the segment length (e-b)/60 and become rates per minute (*\_per\_min); segments last 2 to 60 minutes, so raw counts mostly measure segment length. Equivalent to the per-second values of the UCI 'Data' sheet, but in a clinically readable unit. The raw counts are not used. \newline Derived attributes (applied): decel\_per\_min = all decelerations per minute (overall deceleration burden), mean\_minus\_median = asymmetry of the FHR histogram, mode\_minus\_baseline = how far the most frequent heart rate lies from the baseline (large for decelerative and accelerative patterns), duration\_min = segment length (kept to let the model correct for short, noisy segments). All are computed per row, without statistics of other rows, so computing them before the split leaks nothing. \newline Derived attributes (considered, not applied): ratio ASTV/ALTV (short- vs long-term variability) - trees can learn this interaction; binning of LB into brady-/normo-/tachycardia - only 7 segments outside 110-160 bpm, too few; one-hot of Tendency - ordinal, kept as -1/0/1; PCA of the collinear histogram statistics - loses interpretability for clinicians; scaling/standardisation - tree ensembles are scale invariant, a scaler would be fitted inside the model pipeline on training data only if a distance-based model is chosen. \newline External data (hypothetical): maternal age, parity, gestational age and labour stage from the hospital information system (explain normal FHR ranges, enable fairness analysis by maternal group); neonatal outcome (umbilical artery pH, Apgar score) to validate the clinical relevance of the classes; the raw FHR and UC signals (4 Hz) for sequence models; CTG data from other hospitals/devices (e.g. CTU-UHB Intrapartum CTG Database, PhysioNet) to test generalisation beyond Porto 1995-1998.
+\item[{Data Splitting}] Split by recording, stratified by CLASS: StratifiedGroupKFold(n\_splits=5, shuffle=True, random\_state=42) - first fold = test set (20 \%); the rest again with StratifiedGroupKFold(n\_splits=4, random\_state=42) - first fold = validation set. Result: training 1263 segments (60 \%, 215 recordings), validation 421 segments (20 \%, 66 recordings), test 422 segments (20 \%, 70 recordings). \newline Why grouped: the segments come from 352 recordings with up to 34 segments each; segments of one recording share the fetus, device and session and partly overlap. A random split would put near-identical segments in training and test data and overestimate performance. Checked: no recording appears in two subsets, and every class occurs in every subset (smallest: C with 10 test segments). Stratification keeps the class proportions similar across subsets. \newline Why 60/20/20: the validation set is used to tune one hyperparameter and to select the model; the test set is touched only once by the final model. After tuning, training and validation data are merged to retrain the final model. No time dependency between recordings needs to be respected (independent patients). Over-/under-sampling was considered but not done here: if used, it may only be applied to the training data, never to validation or test data; we prefer class weights in the model.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{exploration\_\allowbreak{}summary} & Data Exploration & cardiotocography.zip & \texttt{a71ef3d0690d} & -- \\
+\texttt{raw\_\allowbreak{}data} & Data Ingestion & cardiotocography.zip & \texttt{db7c0c16ef5d} & -- \\
+\texttt{clean\_\allowbreak{}data} & Data Cleaning & raw\_\allowbreak{}data & \texttt{225848743212} & plausibility check 'LBE differs from LB': 0 rows plausibility check 'DR not zero': 0 rows plausibility check 'Width != Max - Min': 0 rows plausibility check 'Min \textgreater{} Mode/Mean/Median or Max \textless{} them': 1 rows plausibility check 'segment end \textless{}= start': 0 rows plausibility check 'percentages outside 0-100': 0 rows plausibility check 'baseline outside 50-240 bpm': 0 rows plausibility check 'one-hot does not match CLASS': 0 rows \\
+\texttt{feature\_\allowbreak{}data} & Feature Engineering & clean\_\allowbreak{}data & \texttt{aad71e2dba77} & -- \\
+\texttt{test\_\allowbreak{}data} & Data Splitting & feature\_\allowbreak{}data & \texttt{7927460f062b} & test: 422 segments from 70 recordings \\
+\texttt{training\_\allowbreak{}data} & Data Splitting & feature\_\allowbreak{}data & \texttt{a85a6740feba} & training: 1263 segments from 215 recordings \\
+\texttt{validation\_\allowbreak{}data} & Data Splitting & feature\_\allowbreak{}data & \texttt{7db30d083431} & validation: 421 segments from 66 recordings \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{exploration\_summary}
+40 rows, 13 columns; generated by Data Exploration.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{attribute} & Text & 0 & 40 & -- & -- & -- & -- & -- \\
+\texttt{type} & Text & 0 & 8 & -- & -- & -- & -- & -- \\
+\texttt{unit} & Text & 0 & 7 & -- & -- & -- & -- & -- \\
+\texttt{semantics} & Text & 0 & 40 & -- & -- & -- & -- & -- \\
+\texttt{missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{distinct} & Integer & 0 & 27 & 1 & 2126 & 153.1 & 20.5 & 391.6 \\
+\texttt{mean} & Float & 3 & 36 & 0 & 1703 & 99.95 & 2.722 & 309 \\
+\texttt{std} & Float & 3 & 36 & 0 & 930.9 & 56.92 & 2.847 & 207.7 \\
+\texttt{min} & Float & 3 & 13 & -1 & 287 & 24.25 & 0 & 56.64 \\
+\texttt{median} & Float & 3 & 16 & 0 & 1241 & 77.25 & 1 & 220.1 \\
+\texttt{max} & Float & 3 & 24 & 0 & 3599 & 257.8 & 16 & 782.4 \\
+\texttt{skew} & Float & 3 & 34 & -1 & 17.35 & 2.328 & 1.66 & 3.374 \\
+\texttt{iqr\_\allowbreak{}outliers} & Float & 3 & 26 & 0 & 502 & 108.8 & 69 & 141.1 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{raw\_data}
+2130 rows, 40 columns; generated by Data Ingestion.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{FileName} & Text & 4 & 352 & -- & -- & -- & -- & -- \\
+\texttt{Date} & DateTime & 4 & 48 & -- & -- & -- & -- & -- \\
+\texttt{D} & Float & 4 & 2 & 0 & 1 & 0.0381 & 0 & 0.1915 \\
+\texttt{SegFile} & Text & 4 & 2126 & -- & -- & -- & -- & -- \\
+\texttt{b} & Float & 4 & 979 & 0 & 3296 & 878.4 & 538 & 894.1 \\
+\texttt{e} & Float & 4 & 1064 & 287 & 3599 & 1703 & 1241 & 930.9 \\
+\texttt{LBE} & Float & 4 & 48 & 106 & 160 & 133.3 & 133 & 9.841 \\
+\texttt{LB} & Float & 4 & 48 & 106 & 160 & 133.3 & 133 & 9.841 \\
+\texttt{AC} & Float & 4 & 22 & 0 & 26 & 2.722 & 1 & 3.561 \\
+\texttt{A} & Float & 4 & 2 & 0 & 1 & 0.1806 & 0 & 0.3848 \\
+\texttt{FM} & Float & 3 & 96 & 0 & 564 & 7.503 & 0 & 39.03 \\
+\texttt{UC} & Float & 3 & 19 & 0 & 23 & 3.669 & 3 & 2.877 \\
+\texttt{ASTV} & Float & 3 & 75 & 12 & 87 & 47.01 & 49 & 17.21 \\
+\texttt{MSTV} & Float & 3 & 57 & 0.2 & 7 & 1.335 & 1.2 & 0.8915 \\
+\texttt{ALTV} & Float & 3 & 87 & 0 & 91 & 9.885 & 0 & 18.48 \\
+\texttt{MLTV} & Float & 3 & 249 & 0 & 50.7 & 8.208 & 7.4 & 5.702 \\
+\texttt{DL} & Float & 2 & 15 & 0 & 16 & 1.576 & 0 & 2.518 \\
+\texttt{DS} & Float & 2 & 2 & 0 & 1 & 0.003759 & 0 & 0.06121 \\
+\texttt{DP} & Float & 2 & 5 & 0 & 4 & 0.1278 & 0 & 0.4717 \\
+\texttt{DR} & Float & 2 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{Width} & Float & 4 & 154 & 3 & 180 & 70.45 & 67.5 & 38.96 \\
+\texttt{Min} & Float & 4 & 109 & 50 & 159 & 93.58 & 93 & 29.56 \\
+\texttt{Max} & Float & 4 & 86 & 122 & 238 & 164 & 162 & 17.94 \\
+\texttt{Nmax} & Float & 4 & 18 & 0 & 18 & 4.068 & 3 & 2.949 \\
+\texttt{Nzeros} & Float & 4 & 9 & 0 & 10 & 0.3236 & 0 & 0.7061 \\
+\texttt{Mode} & Float & 4 & 88 & 60 & 187 & 137.5 & 139 & 16.38 \\
+\texttt{Mean} & Float & 4 & 103 & 73 & 182 & 134.6 & 136 & 15.59 \\
+\texttt{Median} & Float & 4 & 95 & 77 & 186 & 138.1 & 139 & 14.47 \\
+\texttt{Variance} & Float & 4 & 133 & 0 & 269 & 18.81 & 7 & 28.98 \\
+\texttt{Tendency} & Float & 4 & 3 & -1 & 1 & 0.3203 & 0 & 0.6108 \\
+\texttt{B} & Float & 4 & 2 & 0 & 1 & 0.2723 & 0 & 0.4453 \\
+\texttt{C} & Float & 4 & 2 & 0 & 1 & 0.02493 & 0 & 0.1559 \\
+\texttt{E} & Float & 4 & 2 & 0 & 1 & 0.03387 & 0 & 0.1809 \\
+\texttt{AD} & Float & 4 & 2 & 0 & 1 & 0.1562 & 0 & 0.3631 \\
+\texttt{DE} & Float & 4 & 2 & 0 & 1 & 0.1185 & 0 & 0.3233 \\
+\texttt{LD} & Float & 4 & 2 & 0 & 1 & 0.05033 & 0 & 0.2187 \\
+\texttt{FS} & Float & 4 & 2 & 0 & 1 & 0.03246 & 0 & 0.1772 \\
+\texttt{SUSP} & Float & 4 & 2 & 0 & 1 & 0.09266 & 0 & 0.29 \\
+\texttt{CLASS} & Float & 4 & 10 & 1 & 10 & 4.51 & 4 & 3.027 \\
+\texttt{NSP} & Float & 4 & 3 & 1 & 3 & 1.304 & 1 & 0.6144 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{clean\_data}
+2106 rows, 26 columns; generated by Data Cleaning.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{recording\_\allowbreak{}id} & Text & 0 & 351 & -- & -- & -- & -- & -- \\
+\texttt{b} & Integer & 0 & 978 & 0 & 3296 & 881.1 & 538 & 895.3 \\
+\texttt{e} & Integer & 0 & 1062 & 287 & 3599 & 1706 & 1242 & 931.4 \\
+\texttt{LB} & Integer & 0 & 48 & 106 & 160 & 133.3 & 133 & 9.828 \\
+\texttt{AC} & Integer & 0 & 22 & 0 & 26 & 2.741 & 1 & 3.57 \\
+\texttt{FM} & Integer & 0 & 96 & 0 & 564 & 7.289 & 0 & 37.3 \\
+\texttt{UC} & Integer & 0 & 19 & 0 & 23 & 3.685 & 3 & 2.845 \\
+\texttt{ASTV} & Float & 0 & 75 & 12 & 87 & 46.99 & 49 & 17.16 \\
+\texttt{MSTV} & Float & 0 & 57 & 0.2 & 7 & 1.337 & 1.2 & 0.8848 \\
+\texttt{ALTV} & Float & 0 & 87 & 0 & 91 & 9.733 & 0 & 18.27 \\
+\texttt{MLTV} & Float & 0 & 249 & 0 & 50.7 & 8.171 & 7.4 & 5.635 \\
+\texttt{DL} & Integer & 0 & 15 & 0 & 16 & 1.584 & 0 & 2.506 \\
+\texttt{DS} & Integer & 0 & 2 & 0 & 1 & 0.003324 & 0 & 0.05757 \\
+\texttt{DP} & Integer & 0 & 5 & 0 & 4 & 0.1268 & 0 & 0.466 \\
+\texttt{Width} & Integer & 0 & 154 & 3 & 180 & 70.64 & 68 & 39.01 \\
+\texttt{Min} & Integer & 0 & 109 & 50 & 159 & 93.51 & 93 & 29.55 \\
+\texttt{Max} & Integer & 0 & 86 & 122 & 238 & 164.2 & 162 & 17.94 \\
+\texttt{Nmax} & Integer & 0 & 18 & 0 & 18 & 4.084 & 4 & 2.954 \\
+\texttt{Nzeros} & Integer & 0 & 9 & 0 & 10 & 0.3257 & 0 & 0.7085 \\
+\texttt{Mode} & Integer & 0 & 88 & 60 & 187 & 137.4 & 139 & 16.4 \\
+\texttt{Mean} & Integer & 0 & 103 & 73 & 182 & 134.6 & 136 & 15.6 \\
+\texttt{Median} & Integer & 0 & 95 & 77 & 186 & 138.1 & 139 & 14.46 \\
+\texttt{Variance} & Float & 0 & 133 & 0 & 269 & 18.91 & 7 & 29.04 \\
+\texttt{Tendency} & Integer & 0 & 3 & -1 & 1 & 0.3177 & 0 & 0.6112 \\
+\texttt{CLASS} & Integer & 0 & 10 & 1 & 10 & 4.509 & 4 & 3.022 \\
+\texttt{NSP} & Integer & 0 & 3 & 1 & 3 & 1.303 & 1 & 0.6137 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{feature\_data}
+2106 rows, 28 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{recording\_\allowbreak{}id} & Text & 0 & 351 & -- & -- & -- & -- & -- \\
+\texttt{LB} & Integer & 0 & 48 & 106 & 160 & 133.3 & 133 & 9.828 \\
+\texttt{ASTV} & Float & 0 & 75 & 12 & 87 & 46.99 & 49 & 17.16 \\
+\texttt{MSTV} & Float & 0 & 57 & 0.2 & 7 & 1.337 & 1.2 & 0.8848 \\
+\texttt{ALTV} & Float & 0 & 87 & 0 & 91 & 9.733 & 0 & 18.27 \\
+\texttt{MLTV} & Float & 0 & 249 & 0 & 50.7 & 8.171 & 7.4 & 5.635 \\
+\texttt{Width} & Integer & 0 & 154 & 3 & 180 & 70.64 & 68 & 39.01 \\
+\texttt{Min} & Integer & 0 & 109 & 50 & 159 & 93.51 & 93 & 29.55 \\
+\texttt{Max} & Integer & 0 & 86 & 122 & 238 & 164.2 & 162 & 17.94 \\
+\texttt{Nmax} & Integer & 0 & 18 & 0 & 18 & 4.084 & 4 & 2.954 \\
+\texttt{Nzeros} & Integer & 0 & 9 & 0 & 10 & 0.3257 & 0 & 0.7085 \\
+\texttt{Mode} & Integer & 0 & 88 & 60 & 187 & 137.4 & 139 & 16.4 \\
+\texttt{Mean} & Integer & 0 & 103 & 73 & 182 & 134.6 & 136 & 15.6 \\
+\texttt{Median} & Integer & 0 & 95 & 77 & 186 & 138.1 & 139 & 14.46 \\
+\texttt{Variance} & Float & 0 & 133 & 0 & 269 & 18.91 & 7 & 29.04 \\
+\texttt{Tendency} & Integer & 0 & 3 & -1 & 1 & 0.3177 & 0 & 0.6112 \\
+\texttt{duration\_\allowbreak{}min} & Float & 0 & 846 & 2.57 & 59.98 & 13.75 & 13.36 & 5.083 \\
+\texttt{AC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 1028 & 0 & 1.157 & 0.1914 & 0.0995 & 0.2321 \\
+\texttt{FM\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 695 & 0 & 28.84 & 0.5718 & 0 & 2.813 \\
+\texttt{UC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 1346 & 0 & 0.8955 & 0.2632 & 0.2717 & 0.176 \\
+\texttt{DL\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 759 & 0 & 0.9231 & 0.114 & 0 & 0.1782 \\
+\texttt{DS\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 8 & 0 & 0.08119 & 0.0002171 & 0 & 0.003793 \\
+\texttt{DP\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 166 & 0 & 0.3209 & 0.009434 & 0 & 0.03487 \\
+\texttt{decel\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 781 & 0 & 0.9972 & 0.1237 & 0 & 0.1897 \\
+\texttt{mean\_\allowbreak{}minus\_\allowbreak{}median} & Integer & 0 & 48 & -45 & 12 & -3.504 & -2 & 4.964 \\
+\texttt{mode\_\allowbreak{}minus\_\allowbreak{}baseline} & Integer & 0 & 82 & -70 & 58 & 4.148 & 4 & 11.73 \\
+\texttt{CLASS} & Integer & 0 & 10 & 1 & 10 & 4.509 & 4 & 3.022 \\
+\texttt{NSP} & Integer & 0 & 3 & 1 & 3 & 1.303 & 1 & 0.6137 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{test\_data}
+422 rows, 28 columns; generated by Data Splitting.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{recording\_\allowbreak{}id} & Text & 0 & 70 & -- & -- & -- & -- & -- \\
+\texttt{LB} & Integer & 0 & 40 & 110 & 158 & 133.4 & 132 & 10.98 \\
+\texttt{ASTV} & Float & 0 & 63 & 14 & 84 & 46.83 & 50 & 16.25 \\
+\texttt{MSTV} & Float & 0 & 35 & 0.2 & 5.4 & 1.22 & 1.2 & 0.6942 \\
+\texttt{ALTV} & Float & 0 & 60 & 0 & 84 & 8.206 & 0 & 16.73 \\
+\texttt{MLTV} & Float & 0 & 162 & 0 & 40.8 & 8.303 & 7.8 & 5.492 \\
+\texttt{Width} & Integer & 0 & 127 & 5 & 162 & 71.45 & 71 & 37.21 \\
+\texttt{Min} & Integer & 0 & 95 & 50 & 158 & 93.13 & 93 & 29.55 \\
+\texttt{Max} & Integer & 0 & 70 & 127 & 213 & 164.6 & 163 & 17.52 \\
+\texttt{Nmax} & Integer & 0 & 14 & 0 & 14 & 4.246 & 4 & 2.998 \\
+\texttt{Nzeros} & Integer & 0 & 5 & 0 & 5 & 0.3081 & 0 & 0.6752 \\
+\texttt{Mode} & Integer & 0 & 60 & 75 & 186 & 137.6 & 139 & 18.77 \\
+\texttt{Mean} & Integer & 0 & 72 & 78 & 182 & 135.2 & 135 & 16.62 \\
+\texttt{Median} & Integer & 0 & 69 & 79 & 186 & 138.3 & 138 & 16.41 \\
+\texttt{Variance} & Float & 0 & 81 & 0 & 195 & 20.43 & 8 & 29.21 \\
+\texttt{Tendency} & Integer & 0 & 3 & -1 & 1 & 0.3223 & 0 & 0.6432 \\
+\texttt{duration\_\allowbreak{}min} & Float & 0 & 324 & 3.12 & 37.93 & 13.5 & 12.94 & 4.718 \\
+\texttt{AC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 233 & 0 & 1.071 & 0.1997 & 0.1102 & 0.2245 \\
+\texttt{FM\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 147 & 0 & 22.53 & 0.3905 & 0 & 2.062 \\
+\texttt{UC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 340 & 0 & 0.7229 & 0.2857 & 0.2742 & 0.1852 \\
+\texttt{DL\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 165 & 0 & 0.6775 & 0.1103 & 0 & 0.1669 \\
+\texttt{DS\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 3 & 0 & 0.06472 & 0.00028 & 0 & 0.004081 \\
+\texttt{DP\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 59 & 0 & 0.3209 & 0.01627 & 0 & 0.04807 \\
+\texttt{decel\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 174 & 0 & 0.6775 & 0.1269 & 0 & 0.1827 \\
+\texttt{mean\_\allowbreak{}minus\_\allowbreak{}median} & Integer & 0 & 24 & -21 & 12 & -3.052 & -2 & 3.472 \\
+\texttt{mode\_\allowbreak{}minus\_\allowbreak{}baseline} & Integer & 0 & 48 & -53 & 41 & 4.19 & 5 & 12.97 \\
+\texttt{CLASS} & Integer & 0 & 10 & 1 & 10 & 4.514 & 4 & 3.026 \\
+\texttt{NSP} & Integer & 0 & 3 & 1 & 3 & 1.294 & 1 & 0.6118 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{training\_data}
+1263 rows, 28 columns; generated by Data Splitting.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{recording\_\allowbreak{}id} & Text & 0 & 215 & -- & -- & -- & -- & -- \\
+\texttt{LB} & Integer & 0 & 45 & 106 & 159 & 133 & 133 & 9.71 \\
+\texttt{ASTV} & Float & 0 & 75 & 12 & 87 & 46.63 & 47 & 17.18 \\
+\texttt{MSTV} & Float & 0 & 55 & 0.2 & 7 & 1.312 & 1.1 & 0.8932 \\
+\texttt{ALTV} & Float & 0 & 83 & 0 & 91 & 9.922 & 0 & 18.57 \\
+\texttt{MLTV} & Float & 0 & 216 & 0 & 50.7 & 8.063 & 7.3 & 5.499 \\
+\texttt{Width} & Integer & 0 & 148 & 6 & 180 & 69.24 & 65 & 39 \\
+\texttt{Min} & Integer & 0 & 107 & 50 & 159 & 94.55 & 94 & 29.51 \\
+\texttt{Max} & Integer & 0 & 81 & 122 & 238 & 163.8 & 160 & 18.03 \\
+\texttt{Nmax} & Integer & 0 & 18 & 0 & 18 & 4.082 & 3 & 2.943 \\
+\texttt{Nzeros} & Integer & 0 & 7 & 0 & 10 & 0.35 & 0 & 0.705 \\
+\texttt{Mode} & Integer & 0 & 77 & 60 & 187 & 136.9 & 139 & 16.49 \\
+\texttt{Mean} & Integer & 0 & 96 & 73 & 173 & 134.4 & 136 & 15.56 \\
+\texttt{Median} & Integer & 0 & 85 & 77 & 177 & 137.8 & 140 & 13.96 \\
+\texttt{Variance} & Float & 0 & 120 & 0 & 269 & 17.66 & 7 & 29.29 \\
+\texttt{Tendency} & Integer & 0 & 3 & -1 & 1 & 0.3072 & 0 & 0.6108 \\
+\texttt{duration\_\allowbreak{}min} & Float & 0 & 667 & 2.57 & 59.98 & 13.67 & 13.43 & 4.829 \\
+\texttt{AC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 642 & 0 & 1.157 & 0.1869 & 0.09539 & 0.2301 \\
+\texttt{FM\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 426 & 0 & 28.84 & 0.7085 & 0 & 3.375 \\
+\texttt{UC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 864 & 0 & 0.8955 & 0.2584 & 0.2727 & 0.174 \\
+\texttt{DL\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 472 & 0 & 0.9231 & 0.1177 & 0 & 0.1893 \\
+\texttt{DS\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 6 & 0 & 0.08119 & 0.0002685 & 0 & 0.004292 \\
+\texttt{DP\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 82 & 0 & 0.2449 & 0.006854 & 0 & 0.02806 \\
+\texttt{decel\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 479 & 0 & 0.9972 & 0.1248 & 0 & 0.1999 \\
+\texttt{mean\_\allowbreak{}minus\_\allowbreak{}median} & Integer & 0 & 43 & -45 & 12 & -3.442 & -2 & 4.911 \\
+\texttt{mode\_\allowbreak{}minus\_\allowbreak{}baseline} & Integer & 0 & 72 & -70 & 58 & 3.939 & 4 & 12 \\
+\texttt{CLASS} & Integer & 0 & 10 & 1 & 10 & 4.504 & 4 & 3.022 \\
+\texttt{NSP} & Integer & 0 & 3 & 1 & 3 & 1.302 & 1 & 0.6144 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{validation\_data}
+421 rows, 28 columns; generated by Data Splitting.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{recording\_\allowbreak{}id} & Text & 0 & 66 & -- & -- & -- & -- & -- \\
+\texttt{LB} & Integer & 0 & 32 & 119 & 160 & 134.1 & 133 & 8.883 \\
+\texttt{ASTV} & Float & 0 & 71 & 12 & 86 & 48.23 & 52 & 17.97 \\
+\texttt{MSTV} & Float & 0 & 44 & 0.2 & 6 & 1.529 & 1.3 & 0.995 \\
+\texttt{ALTV} & Float & 0 & 62 & 0 & 91 & 10.7 & 0 & 18.77 \\
+\texttt{MLTV} & Float & 0 & 176 & 0 & 29 & 8.365 & 7 & 6.16 \\
+\texttt{Width} & Integer & 0 & 123 & 3 & 150 & 73.99 & 74 & 40.64 \\
+\texttt{Min} & Integer & 0 & 84 & 50 & 153 & 90.78 & 86 & 29.52 \\
+\texttt{Max} & Integer & 0 & 67 & 129 & 210 & 164.8 & 165 & 18.08 \\
+\texttt{Nmax} & Integer & 0 & 14 & 0 & 13 & 3.926 & 3 & 2.94 \\
+\texttt{Nzeros} & Integer & 0 & 7 & 0 & 8 & 0.2708 & 0 & 0.7482 \\
+\texttt{Mode} & Integer & 0 & 54 & 77 & 179 & 138.8 & 138 & 13.25 \\
+\texttt{Mean} & Integer & 0 & 66 & 93 & 170 & 134.6 & 135 & 14.66 \\
+\texttt{Median} & Integer & 0 & 61 & 92 & 174 & 138.7 & 139 & 13.86 \\
+\texttt{Variance} & Float & 0 & 86 & 0 & 147 & 21.13 & 7 & 27.96 \\
+\texttt{Tendency} & Integer & 0 & 3 & -1 & 1 & 0.3444 & 0 & 0.5795 \\
+\texttt{duration\_\allowbreak{}min} & Float & 0 & 319 & 3.17 & 59.98 & 14.25 & 13.52 & 6.065 \\
+\texttt{AC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 234 & 0 & 1.06 & 0.1967 & 0.09077 & 0.2452 \\
+\texttt{FM\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 161 & 0 & 8.107 & 0.3437 & 0 & 1.011 \\
+\texttt{UC\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 333 & 0 & 0.7182 & 0.2553 & 0.2629 & 0.1709 \\
+\texttt{DL\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 189 & 0 & 0.7389 & 0.1066 & 0 & 0.1532 \\
+\texttt{DS\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{DP\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 37 & 0 & 0.2594 & 0.01032 & 0 & 0.03667 \\
+\texttt{decel\_\allowbreak{}per\_\allowbreak{}min} & Float & 0 & 191 & 0 & 0.7389 & 0.1169 & 0 & 0.1637 \\
+\texttt{mean\_\allowbreak{}minus\_\allowbreak{}median} & Integer & 0 & 35 & -41 & 7 & -4.143 & -2 & 6.191 \\
+\texttt{mode\_\allowbreak{}minus\_\allowbreak{}baseline} & Integer & 0 & 44 & -56 & 47 & 4.734 & 4 & 9.387 \\
+\texttt{CLASS} & Integer & 0 & 10 & 1 & 10 & 4.52 & 4 & 3.027 \\
+\texttt{NSP} & Integer & 0 & 3 & 1 & 3 & 1.314 & 1 & 0.6145 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.12.9 on Windows-11-10.0.26200-SP0, with these imported packages:
+\begin{multicols}{3}\footnotesize
+cloudpickle \hfill 3.1.3\\
+colorama \hfill 0.4.6\\
+comm \hfill 0.2.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.22\\
+fonttools \hfill 4.69.1\\
+ipykernel \hfill 7.4.0\\
+ipython \hfill 9.19.1\\
+isodate \hfill 0.7.2\\
+joblib \hfill 1.6.0\\
+jupyter\_client \hfill 8.10.0\\
+jupyter\_core \hfill 5.9.1\\
+kiwisolver \hfill 1.5.1\\
+matplotlib \hfill 3.11.2\\
+matplotlib-inline \hfill 0.2.2\\
+narwhals \hfill 2.31.0\\
+numpy \hfill 2.5.5\\
+packaging \hfill 26.4\\
+pandas \hfill 2.3.3\\
+pillow \hfill 13.0.0\\
+platformdirs \hfill 4.14.10\\
+psutil \hfill 7.2.2\\
+Pygments \hfill 2.21.0\\
+pyparsing \hfill 3.3.3\\
+python-dateutil \hfill 4.0.0\\
+pytz \hfill 2026.6\\
+pyzmq \hfill 27.3.0\\
+rdflib \hfill 6.2.0\\
+scikit-learn \hfill 1.10.0\\
+scipy \hfill 1.18.1\\
+setuptools \hfill 65.4.0\\
+SPARQLWrapper \hfill 2.0.0\\
+starvers \hfill 0.8.5\\
+threadpoolctl \hfill 3.8.0\\
+tornado \hfill 6.6.2\\
+traitlets \hfill 5.16.1\\
+typing\_extensions \hfill 4.16.0\\
+tzdata \hfill 2026.6\\
+xlrd \hfill 2.0.2\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}aac18331d7f3}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataExploration.\allowbreak{}trace.\allowbreak{}ttl} & 31,907 \\
+\texttt{02\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 87,099 \\
+\texttt{03\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 62,145 \\
+\texttt{04\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 70,057 \\
+\texttt{05\_\allowbreak{}dataSplitting.\allowbreak{}trace.\allowbreak{}ttl} & 200,096 \\
+\texttt{06\_\allowbreak{}modelTuning.\allowbreak{}trace.\allowbreak{}ttl} & 1169 \\
+\texttt{07\_\allowbreak{}finalModelTraining.\allowbreak{}trace.\allowbreak{}ttl} & 1191 \\
+\texttt{08\_\allowbreak{}modelEvaluation.\allowbreak{}trace.\allowbreak{}ttl} & 1141 \\
+\texttt{09\_\allowbreak{}subgroupAnalysis.\allowbreak{}trace.\allowbreak{}ttl} & 1096 \\
+\texttt{10\_\allowbreak{}resultsDashboard.\allowbreak{}trace.\allowbreak{}ttl} & 1096 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1276 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 2795 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 462,507 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}
