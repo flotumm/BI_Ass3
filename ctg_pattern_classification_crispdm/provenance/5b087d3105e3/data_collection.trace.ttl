@@ -1,0 +1,37 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr16/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_5b087d3105e3_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-10T12:26:44+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T12:26:44+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_a, res:exec_5b087d3105e3_environment ;
+    prov:used res:exec_5b087d3105e3_ctgDataFile_file .
+
+res:exec_5b087d3105e3_ctgDataFile_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "cardiotocography.zip" ;
+    sc:contentSize "338866 B" ;
+    sc:sha256 "ba2853564e282779907242b7bd8a83265d9fc4e79bb008573967daa16677bb6c" ;
+    sc:encodingFormat "application/x-zip-compressed" ;
+    prov:wasAttributedTo res:student_a ;
+    rdfs:comment "Source: UCI Machine Learning Repository, dataset id 193 'Cardiotocography' (DOI 10.24432/C51G7Q), donated 2010 by D. Ayres de Campos et al., Faculty of Medicine, University of Porto. Licence CC BY 4.0."@en ;
+    rdfs:comment "Data provenance: 2,126 fetal cardiotocograms (CTGs) recorded 1980 and 1995-1998, processed automatically with the SisPorto 2.0 software, which extracted the 21 diagnostic features (baseline, accelerations, decelerations, variability, histogram). Each CTG segment was classified by three expert obstetricians; the consensus label is given twice: CLASS = morphologic FHR pattern (10 classes, A to SUSP) and NSP = fetal state (1 normal, 2 suspect, 3 pathologic)."@en ;
+    rdfs:comment "File structure: the zip holds one Excel file CTG.xls with the sheets 'Description', 'Data' (features normalised per second) and 'Raw Data' (event counts per segment plus segment start b and end e in seconds, recording file name and date). We use 'Raw Data', because it keeps the recording id (FileName) needed for a leakage-free split and the raw counts, from which we derive the rates ourselves."@en ;
+    rdfs:comment "Cleansing applied before publication: SisPorto already removed signal-loss artefacts when computing the features; the UCI page reports no missing values. No further information on preprocessing by the donors is available."@en .
+
+res:ctgDataFile
+    sc:distribution res:exec_5b087d3105e3_ctgDataFile_file .
+
